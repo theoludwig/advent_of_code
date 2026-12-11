@@ -42,7 +42,7 @@ pub fn part_1(input: &str) -> usize {
             .next_back()
             .unwrap_or_default()
             .split_ascii_whitespace()
-            .map(|value| value.trim())
+            .map(str::trim)
             .filter(|value| !value.is_empty())
             .map(|value| {
                 let result: usize = value.parse().unwrap_or_default();
@@ -104,11 +104,11 @@ mod puzzle_2023_day_6_tests {
 
     #[test]
     fn test_part_1() {
-        assert_eq!(part_1(include_str!("../input.txt")), 1083852);
+        assert_eq!(part_1(include_str!("../input.txt")), 1_083_852);
     }
 
     #[test]
     fn test_part_2() {
-        assert_eq!(part_2(include_str!("../input.txt")), 23501589);
+        assert_eq!(part_2(include_str!("../input.txt")), 23_501_589);
     }
 }

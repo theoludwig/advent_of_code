@@ -215,7 +215,7 @@ mod puzzle_2023_day_7_tests {
 
     #[test]
     fn test_part_1() {
-        assert_eq!(part_1(include_str!("../input.txt")), 250370104);
+        assert_eq!(part_1(include_str!("../input.txt")), 250_370_104);
     }
 
     mod hand_types {
@@ -225,7 +225,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_five_of_a_kind() {
-            let cards_hand = CardsHand::from_str("AAAAA").unwrap();
+            let cards_hand = CardsHand::from_str("AAAAA")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::FiveOfAKind;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);
@@ -233,7 +234,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_four_of_a_kind() {
-            let cards_hand = CardsHand::from_str("AA8AA").unwrap();
+            let cards_hand = CardsHand::from_str("AA8AA")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::FourOfAKind;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);
@@ -241,7 +243,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_full_house() {
-            let cards_hand = CardsHand::from_str("23332").unwrap();
+            let cards_hand = CardsHand::from_str("23332")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::FullHouse;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);
@@ -249,7 +252,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_three_of_a_kind() {
-            let cards_hand = CardsHand::from_str("TTT98").unwrap();
+            let cards_hand = CardsHand::from_str("TTT98")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::ThreeOfAKind;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);
@@ -257,7 +261,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_two_pair() {
-            let cards_hand = CardsHand::from_str("23432").unwrap();
+            let cards_hand = CardsHand::from_str("23432")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::TwoPair;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);
@@ -265,7 +270,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_one_pair() {
-            let cards_hand = CardsHand::from_str("A23A4").unwrap();
+            let cards_hand = CardsHand::from_str("A23A4")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::OnePair;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);
@@ -273,7 +279,8 @@ mod puzzle_2023_day_7_tests {
 
         #[test]
         fn test_high_card() {
-            let cards_hand = CardsHand::from_str("23456").unwrap();
+            let cards_hand = CardsHand::from_str("23456")
+                .expect("five valid card labels should parse as a `CardsHand`");
             let expected = CardsHandType::HighCard;
             let actual = cards_hand.hand_type();
             assert_eq!(actual, expected);

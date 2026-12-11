@@ -2,8 +2,10 @@
 name = "puzzle_2023_day_5"
 version.workspace = true
 edition.workspace = true
-rust-version.workspace = true
 
 [dependencies]
 rayon = { workspace = true }
 indicatif = { workspace = true }
+
+[lints]
+workspace = true

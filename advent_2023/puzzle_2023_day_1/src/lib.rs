@@ -1,3 +1,6 @@
+/// # Panics
+///
+/// Panics if the first and last digits of a line don't parse as a `usize`.
 pub fn part_1(input: &str) -> usize {
     input
         .lines()
@@ -9,13 +12,18 @@ pub fn part_1(input: &str) -> usize {
 
             let first_digit = characters_digits.first().unwrap_or(&'0').to_owned();
             let last_digit = characters_digits.last().unwrap_or(&'0').to_owned();
-            let number = format!("{}{}", first_digit, last_digit);
-            let number: usize = number.parse().expect("Should parse as a `usize`.");
+            let number = format!("{first_digit}{last_digit}");
+            let number: usize = number
+                .parse()
+                .expect("first and last digits should parse as a `usize`");
             number
         })
         .sum()
 }
 
+/// # Panics
+///
+/// Panics if a spelled-out number isn't a single digit, or if the first and last digits of a line don't parse as a `usize`.
 pub fn part_2(input: &str) -> usize {
     let numbers_spelled_out_with_letters = [
         "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
@@ -25,7 +33,7 @@ pub fn part_2(input: &str) -> usize {
         .lines()
         .map(|line| {
             let mut characters_digits: Vec<char> = vec![];
-            let mut temporary = String::from("");
+            let mut temporary = String::new();
             for character in line.chars() {
                 temporary += &character.to_string();
 
@@ -43,21 +51,23 @@ pub fn part_2(input: &str) -> usize {
                             .to_string()
                             .chars()
                             .next()
-                            .expect("Number should be single-character digit."),
+                            .expect("spelled number from 1 to 9 should be a single digit"),
                     );
                     temporary = character.to_string();
                 }
 
                 if character.is_ascii_digit() {
                     characters_digits.push(character);
-                    temporary = String::from("");
+                    temporary = String::new();
                 }
             }
 
             let first_digit = characters_digits.first().unwrap_or(&'0').to_owned();
             let last_digit = characters_digits.last().unwrap_or(&'0').to_owned();
-            let number = format!("{}{}", first_digit, last_digit);
-            let number: usize = number.parse().expect("Should parse as a `usize`.");
+            let number = format!("{first_digit}{last_digit}");
+            let number: usize = number
+                .parse()
+                .expect("first and last digits should parse as a `usize`");
             number
         })
         .sum()

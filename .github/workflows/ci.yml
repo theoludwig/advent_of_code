@@ -13,19 +13,13 @@ jobs:
   ci:
     timeout-minutes: 30
     runs-on: "ubuntu-latest"
-    strategy:
-      matrix:
-        rust-version: ["1.87.0", "stable"]
     steps:
-      - uses: "actions/checkout@v4.2.2"
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
 
-      - uses: "dtolnay/rust-toolchain@master"
-        with:
-          toolchain: "${{ matrix.rust-version }}"
-          components: "clippy, rustfmt"
+      - uses: "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30" # v2.0.1
 
       - run: "rustc --version"
       - run: "cargo build --verbose"
       - run: "cargo test --verbose"
-      - run: "cargo clippy --verbose -- -D warnings"
-      - run: "cargo fmt -- --check"
+      - run: "cargo clippy --all-targets --verbose"
+      - run: "cargo fmt --check"

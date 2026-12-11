@@ -28,16 +28,14 @@
 
 ## Prerequisite: Rust Toolchain
 
-The project is **tested** against the following [Rust](https://www.rust-lang.org/) versions:
-
-- **Minimum Supported Rust Version (MSRV): v1.87.0**
-- **Latest Stable Version**
+The [Rust](https://www.rust-lang.org/) version is pinned in [`rust-toolchain.toml`](./rust-toolchain.toml). Install it with [rustup](https://rustup.rs/) by running `rustup install` inside the repository.
 
 ## Usage
 
 ```sh
 # Run a specific day's challenge (e.g. Day 1 of 2023)
 cargo run --package puzzle_2023_day_1
+cargo test --package puzzle_2023_day_1
 
 # Create a new day's challenge (e.g. Day 1 of 2023)
 cd advent_2023
@@ -46,6 +44,6 @@ cargo new puzzle_2023_day_1
 # Build, Lint, and Test Usage
 cargo build
 cargo test
-cargo clippy --verbose -- -D warnings
-cargo fmt -- --check
+cargo clippy --all-targets
+cargo fmt --check
 ```

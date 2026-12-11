@@ -5,13 +5,16 @@ pub enum SortDirection {
     Desc,
 }
 
-pub fn part_solution(input: &str, mode: SortDirection) -> u64 {
+/// # Panics
+///
+/// Panics if a line of `input` isn't a `u64`.
+pub fn part_solution(input: &str, mode: &SortDirection) -> u64 {
     let numbers: Vec<u64> = input
         .lines()
         .map(|line| {
             line.trim()
                 .parse::<u64>()
-                .expect("Should parse as a `u64`.")
+                .expect("each input line should be a `u64`")
         })
         .collect();
     let mut counts: HashMap<u64, u64> = HashMap::with_capacity(numbers.len());
@@ -41,7 +44,7 @@ pub fn part_solution(input: &str, mode: SortDirection) -> u64 {
     //     .map(|line| {
     //         line.trim()
     //             .parse::<u64>()
-    //             .expect("Should parse as a `u64`.")
+    //             .expect("each input line should be a `u64`")
     //     })
     //     .fold(HashMap::new(), |mut counts, number| {
     //         *counts.entry(number).or_insert(0) += 1;
@@ -57,11 +60,11 @@ pub fn part_solution(input: &str, mode: SortDirection) -> u64 {
 }
 
 pub fn part_1(input: &str) -> u64 {
-    part_solution(input, SortDirection::Desc)
+    part_solution(input, &SortDirection::Desc)
 }
 
 pub fn part_2(input: &str) -> u64 {
-    part_solution(input, SortDirection::Asc)
+    part_solution(input, &SortDirection::Asc)
 }
 
 #[cfg(test)]
@@ -70,21 +73,21 @@ mod puzzle_2026_day_1_tests {
 
     #[test]
     fn test_part_1_example() {
-        assert_eq!(part_1(include_str!("../input_example_1.txt")), 186276);
+        assert_eq!(part_1(include_str!("../input_example_1.txt")), 186_276);
     }
 
     #[test]
     fn test_part_2_example() {
-        assert_eq!(part_2(include_str!("../input_example_1.txt")), 193050);
+        assert_eq!(part_2(include_str!("../input_example_1.txt")), 193_050);
     }
 
     #[test]
     fn test_part_1() {
-        assert_eq!(part_1(include_str!("../input.txt")), 33712536);
+        assert_eq!(part_1(include_str!("../input.txt")), 33_712_536);
     }
 
     #[test]
     fn test_part_2() {
-        assert_eq!(part_2(include_str!("../input.txt")), 39373224);
+        assert_eq!(part_2(include_str!("../input.txt")), 39_373_224);
     }
 }

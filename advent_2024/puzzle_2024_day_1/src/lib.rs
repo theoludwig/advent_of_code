@@ -73,11 +73,11 @@ mod puzzle_2024_day_1_tests {
 
     #[test]
     fn test_part_1() {
-        assert_eq!(part_1(include_str!("../input.txt")), 2904518);
+        assert_eq!(part_1(include_str!("../input.txt")), 2_904_518);
     }
 
     #[test]
     fn test_part_2() {
-        assert_eq!(part_2(include_str!("../input.txt")), 18650129);
+        assert_eq!(part_2(include_str!("../input.txt")), 18_650_129);
     }
 }

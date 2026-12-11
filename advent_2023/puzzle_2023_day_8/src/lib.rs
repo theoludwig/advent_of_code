@@ -107,7 +107,7 @@ pub fn part_1(input: &str) -> usize {
             } else {
                 break;
             };
-        current_step_key = current_step_value[current_direction.index()].to_string();
+        current_step_key = current_step_value[current_direction.index()].clone();
         steps += 1;
     }
     steps
@@ -119,7 +119,7 @@ pub fn part_2(input: &str) -> usize {
         .nodes
         .keys()
         .filter(|key| key.ends_with('A'))
-        .map(|key| key.to_string())
+        .cloned()
         .collect();
     let mut steps = 0;
     while !current_step_keys
@@ -128,14 +128,14 @@ pub fn part_2(input: &str) -> usize {
     {
         let direction_index = steps % desert_map.directions.len();
         let current_direction = &desert_map.directions[direction_index];
-        for current_step_key in current_step_keys.iter_mut() {
+        for current_step_key in &mut current_step_keys {
             let current_step_value =
                 if let Some(step_value) = desert_map.nodes.get(current_step_key) {
                     step_value
                 } else {
                     break;
                 };
-            *current_step_key = current_step_value[current_direction.index()].to_string();
+            *current_step_key = current_step_value[current_direction.index()].clone();
         }
         steps += 1;
     }

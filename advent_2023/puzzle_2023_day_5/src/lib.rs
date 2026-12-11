@@ -264,13 +264,12 @@ mod puzzle_2023_day_5_tests {
 
     #[test]
     fn test_part_1() {
-        assert_eq!(part_1(include_str!("../input.txt")), 313045984);
+        assert_eq!(part_1(include_str!("../input.txt")), 313_045_984);
     }
 
     #[test]
-    #[ignore]
-    /// Ignored because it is a expensive/slow test to run.
+    #[ignore = "expensive and slow to run"]
     fn test_part_2() {
-        assert_eq!(part_2(include_str!("../input.txt")), 20283860);
+        assert_eq!(part_2(include_str!("../input.txt")), 20_283_860);
     }
 }

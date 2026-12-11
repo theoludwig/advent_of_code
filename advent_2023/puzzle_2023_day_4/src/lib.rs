@@ -33,7 +33,7 @@ impl FromStr for CardNumbers {
         let result = CardNumbers {
             numbers: string
                 .split_whitespace()
-                .map(|string| string.trim())
+                .map(str::trim)
                 .filter(|&string| !string.is_empty())
                 .map(|string| string.parse::<u32>().unwrap_or_default())
                 .collect(),
@@ -106,10 +106,8 @@ pub fn part_1(input: &str) -> usize {
         .lines()
         .map(|line| Card::from_str(line).unwrap_or_default())
         .map(|card| {
-            let winning_numbers_count = card.winning_numbers_count as u32;
-            let base: usize = 2;
-            if winning_numbers_count > 0 {
-                base.pow(winning_numbers_count.saturating_sub(1))
+            if card.winning_numbers_count > 0 {
+                1 << (card.winning_numbers_count - 1)
             } else {
                 0
             }
@@ -168,6 +166,6 @@ mod puzzle_2023_day_4_tests {
 
     #[test]
     fn test_part_2() {
-        assert_eq!(part_2(include_str!("../input.txt")), 5659035);
+        assert_eq!(part_2(include_str!("../input.txt")), 5_659_035);
     }
 }

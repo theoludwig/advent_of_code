@@ -20,10 +20,10 @@ pub fn is_safe_levels(levels: &Vec<i32>) -> bool {
             if !(1..=3).contains(&distance) {
                 return false;
             }
-            if let Some(previous_direction_value) = previous_direction {
-                if previous_direction_value != direction || direction == Direction::Equal {
-                    return false;
-                }
+            if let Some(previous_direction_value) = previous_direction
+                && (previous_direction_value != direction || direction == Direction::Equal)
+            {
+                return false;
             }
             previous_direction = Some(direction);
         }

@@ -6,6 +6,10 @@
 
 ## Days Progress
 
+### [2026](./advent_2026)
+
+- [Day 1 (`**`)](./advent_2026/puzzle_2026_day_1)
+
 ### [2024](./advent_2024)
 
 - [Day 1 (`**`)](./advent_2024/puzzle_2024_day_1)

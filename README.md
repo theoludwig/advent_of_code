@@ -9,6 +9,7 @@
 ### [2026](./advent_2026)
 
 - [Day 1 (`**`)](./advent_2026/puzzle_2026_day_1)
+- [Day 2 (`*`)](./advent_2026/puzzle_2026_day_2)
 
 ### [2024](./advent_2024)
 

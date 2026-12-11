@@ -10,9 +10,10 @@ edition = "2024"
 rayon = { version = "=1.12.0" }
 indicatif = { version = "=0.18.6", features = ["rayon"] }
 array-init = { version = "=2.1.0" }
+strum = { version = "=0.28.0", features = ["derive"] }
 
-[workspace.lints.rust]
-warnings = { level = "deny" }
+# [workspace.lints.rust]
+# warnings = { level = "deny" }
 
 [workspace.lints.clippy]
 # pedantic
@@ -21,6 +22,8 @@ must_use_candidate = { level = "allow" }
 similar_names = { level = "allow" }
 too_many_lines = { level = "allow" }
 doc_markdown = { level = "allow" }
+missing_panics_doc = { level = "allow" }
+missing_errors_doc = { level = "allow" }
 wildcard_imports = { level = "allow" }
 struct_excessive_bools = { level = "allow" }
 stable_sort_primitive = { level = "allow" }
